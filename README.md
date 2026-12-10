@@ -64,6 +64,26 @@ python evaluate.py --config both        # real evaluation with the LLM (takes ~2
 
 Detailed per-question results are saved to `results/`. Open the JSON files to see which questions failed and what the bot actually said.
 
+### Charts
+
+After a real evaluation run, draw the results with Matplotlib:
+
+```bash
+python plot_results.py
+```
+
+This saves two charts to `charts/`:
+
+- `scores.png` compares accuracy, retrieval hit rate and refusal accuracy for the baseline and improved configs.
+- `per_question.png` shows which questions each config got right (green) or wrong (red), so you can spot patterns in the failures.
+
+To show them in this README, commit the `charts/` folder and add:
+
+```markdown
+![Baseline vs improved](charts/scores.png)
+![Per-question results](charts/per_question.png)
+```
+
 ## Project structure
 
 ```
@@ -73,6 +93,7 @@ qa/chunking.py        splits documents into chunks (two strategies)
 qa/retriever.py       BM25 search, written out by hand
 qa/llm.py             OpenAI-compatible client + offline mock
 qa/pipeline.py        configs, prompts, and the ask() pipeline
+plot_results.py       Matplotlib charts of the evaluation results
 qa/scoring.py         decides if an answer is correct
 evaluate.py           runs the evaluation and writes the report
 chat.py / app.py      terminal and web interfaces
